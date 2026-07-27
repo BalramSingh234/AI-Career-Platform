@@ -7,6 +7,7 @@ import Jobs from "../pages/Jobs";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import MainLayout from "../components/layout/MainLayout";
+import JobDetails from "../pages/JobDetails";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -15,6 +16,7 @@ function AppRoutes() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="jobs" element={<Jobs />} />
+          <Route path="jobs/:id" element={<JobDetails />} />
           <Route path="contact" element={<Contact />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />

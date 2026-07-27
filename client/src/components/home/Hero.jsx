@@ -1,7 +1,8 @@
 import SearchBar from "./SearchBar";
 import DashboardCard from "./DashboardCard";
 import "../../styles/hero.css";
-function Hero() {
+import HeroContent from "./HeroContent";
+function Hero({ search, setSearch }) {
     return (
         <>
             <section className="py-5">
@@ -9,12 +10,10 @@ function Hero() {
                     <div className="row  align-items-center">
                         {/* Left Side */}
                         <div className="col-lg-6">
-                            <h1 className="hero-title">Find your Dream Job with AI </h1>
-
-                            <p className="hero-subtitle">
-                                Discover jobs, build ATS-friendly resumes, and prepare for interviews with AI-powered tools.
-                            </p>
-                            <SearchBar />
+                            <HeroContent
+                                title="Find Your Dream Job with AI"
+                                subtitle="Discover jobs, build ATS-friendly resumes, and prepare for interviews." />
+                            <SearchBar search={search} setSearch={setSearch} />
                         </div>
 
                         {/* Right Side */}
