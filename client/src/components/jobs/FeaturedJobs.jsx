@@ -25,7 +25,15 @@ function FeaturedJobs({ search, category,sortBy }) {
             return b.company.localeCompare(a.company);
         }
         
+       else  if(sortBy === "salary-asc"){
+            return a.salary.min - b.salary.min;
+        }  else if (sortBy === "salary-desc"){
+            return b.salary.min - a.salary.min;
+        }
+        return 0; 
     })
+
+    
 //    console.log(sortBy);
     return (
         <div>
