@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Hero from "../components/home/Hero";
 import FeaturedJobs from "../components/jobs/FeaturedJobs";
 import CategoryFilter from "../components/jobs/CategoryFilter";
@@ -11,6 +11,9 @@ function Home() {
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
 
+  useEffect(() => {
+    console.log("Home Page Loaded");
+  }, []);
   const navigate = useNavigate();
 
   const loggedInUser = JSON.parse(
@@ -26,6 +29,7 @@ function Home() {
     toast.success("Logout Successfully");
     navigate("/login");
   };
+
   return (
     <>
       <Hero search={search} setSearch={setSearch} />

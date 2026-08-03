@@ -1,43 +1,53 @@
 import { useNavigate } from "react-router-dom";
+import '../../styles/JobCard.css';
 function JobCard({ job }) {
     const navigate = useNavigate();
-    // console.log("Job ID:", job.id);
 
-    const min = job.salary.min/ 100000;
-    const max = job.salary.max/ 100000;
+
+    const min = job.salary.min / 100000;
+    const max = job.salary.max / 100000;
     return (
         <div>
-            <div className="card">
-                <div className="card-title">
-                    <h5>Title</h5>
-                    <p>{job.title}</p>
-                </div>
+            <div className="card shadow-sm border-0 rounded-4 h-100 p-3">
                 <div className="card-body">
-                    <div className="d-flex justify-content-between align-items-center mb-3">
-                        <h5>Company</h5>
-                        <p>{job.company}</p>
-                    </div>
-                    <div className="d-flex justify-content-between align-items-center mb-3">
-                        <h5>Location</h5>
-                        <p>{job.location}</p>
-                    </div>
-                    <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h5>Salary</h5>
-                    <p>₹{min} LPA - ₹{max} LPA</p>
+                    <div className="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 className="fw-bold mb-1">{job.title}</h5>
+                            <p className="text-muted mb-3">{job.company}</p>
+                        </div>
+
+                        <span className="badge bg-success">
+                            {job.jobType}
+                        </span>
                     </div>
 
-                     <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h5>Experience</h5>
-                    <p>{job.experience}</p>
+                    <div className="mb-2">
+                        <i className="bi bi-geo-alt me-2"></i>
+                        {job.location}
                     </div>
 
-                     <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h5>Job Type</h5>
-                    <p>{job.jobType}</p>
+                    <div className="mb-2">
+                        <p className="fw-semibold text-success mb-2">
+                           <i className="bi bi-cash-stack text-success me-2"></i>
+                            ₹{min} - ₹{max} LPA
+                        </p>
                     </div>
-                    <div>
-                        <button className="btn btn-primary" onClick={() => navigate(`/jobs/${job.id}`)}>
-                            View Details
+
+                    <div className="mb-2">
+                        <i className="bi bi-briefcase me-2"></i>
+                        {job.experience}
+                    </div>
+
+                    <div className="d-flex justify-content-between align-items-center mt-4">
+                        <button className="btn btn-light rounded-circle">
+                            ❤️
+                        </button>
+
+                        <button
+                            className="btn btn-primary rounded-pill px-4"
+                            onClick={() => navigate(`/jobs/${job.id}`)}
+                        >
+                            View Details →
                         </button>
                     </div>
                 </div>

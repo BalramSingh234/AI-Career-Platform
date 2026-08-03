@@ -3,8 +3,7 @@ import JobCard from "./JobCard";
 function FeaturedJobs({ search, category,sortBy }) {
 
     const filteredJobs = jobs.filter((job) => {
-//          console.log(job.category);
-// console.log(category);
+
         const searchCondition =
             job.title.toLowerCase().includes(search.toLowerCase()) ||
             job.company.toLowerCase().includes(search.toLowerCase());
@@ -33,15 +32,13 @@ function FeaturedJobs({ search, category,sortBy }) {
         return 0; 
     })
 
-    
-//    console.log(sortBy);
     return (
-        <div>
-            <h2>Featured Jobs</h2>
+       <div className="container my-5">
+            <h2 className="fw-bold text-center mb-5">Featured Jobs</h2>
             <div className="row">
                 {
                     sortedJobs.length === 0 ? (
-                        <p className="text-center mt-4">
+                       <p className="text-center text-muted mb-5">
                             No jobs found.
                         </p>
                     ) : (
