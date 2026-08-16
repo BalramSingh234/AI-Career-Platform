@@ -5,7 +5,7 @@ import JobCard from "../components/jobs/JobCard";
 function JobDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
-    // console.log("Job ID:", id);
+    
     console.log(jobs);
     const selectedJob = jobs.find((j) => j.id === Number(id));
     

@@ -57,67 +57,79 @@ function Register() {
   return (
     <>
 
-      <div className="container">
-        <h1>Register Page</h1>
-        <form autoComplete="off" onSubmit={handleSubmit}>
-          <div className="row">
-            <div className="d-flex justify-content-center align-items-center col-md-12 mb-3">
-              <label htmlFor="name">Full Name:</label>
-              <input type="text"
-                id="name"
-                className="ms-3 rounded"
-                autoComplete="off"
-                value={name}
-                onChange={(event) =>
-                  setName(event.target.value)
-                } />
-            </div>
-            <div className="d-flex justify-content-center align-items-center col-md-12  mb-3">
-              <label htmlFor="email">Email:</label>
-              <input type="email"
-                id="email"
-                autoComplete="off"
-                className="ms-3 rounded"
-                value={email}
-                onChange={(event) =>
-                  setEmail(event.target.value)
-                } />
-            </div>
-            <div className="d-flex justify-content-center align-items-center mb-3 col-md-12">
-              <label htmlFor="password">Password:</label>
-              <input type="password"
-                id="password"
-                autoComplete="new-password"
-                className="ms-3 rounded"
-                value={password} onChange={(event) =>
-                  setPassword(event.target.value)
-                } />
-            </div>
-            <div className="d-flex justify-content-center align-items-center mb-3 col-md-12">
-              <label htmlFor="password">Confirm Password:</label>
-              <input type="password"
-                id="password"
-                autoComplete="new-password"
-                className="ms-3 rounded"
-                value={confirmPassword}
-                onChange={(event) =>
-                  setConfirmPassword(event.target.value)
-                } />
+      <div className="container py-5">
+        <h1 className="text-center fw-bold mb-4">Register</h1>
+        <div className="row justify-content-center">
+          <div className="col-md-6 col-lg-5">
+            <div className="card shadow-sm border-0 rounded-4 p-4">
+              <form autoComplete="off" onSubmit={handleSubmit}>
+                <div className="row">
+                  <div className="mb-3">
+                    <label htmlFor="name" className="form-label fw-semibold">
+                      Full Name
+                    </label>
+                    <input type="text"
+                      id="name"
+                      className="form-control"
+                      autoComplete="off"
+                      value={name}
+                      onChange={(event) =>
+                        setName(event.target.value)
+                      } />
+                  </div>
+                  <div className="mb-3">
+                    <label htmlFor="email" className="form-label fw-semibold">
+                      Email
+                    </label>
+                    <input type="email"
+                      id="email"
+                      autoComplete="off"
+                      className="form-control"
+                      value={email}
+                      onChange={(event) =>
+                        setEmail(event.target.value)
+                      } />
+                  </div>
+                  <div className="mb-3">
+                    <label htmlFor="password" className="form-label fw-semibold">
+                      Password
+                    </label>
+                    <input type="password"
+                      id="password"
+                      autoComplete="new-password"
+                      className="form-control"
+                      value={password} onChange={(event) =>
+                        setPassword(event.target.value)
+                      } />
+                  </div>
+                  <div className="mb-3">
+                    <label htmlFor="confirmPassword" className="form-label fw-semibold">
+                      Confirm Password
+                    </label>
+                    <input type="password"
+                      id="confirmPassword"
+                      autoComplete="new-password"
+                      className="form-control"
+                      value={confirmPassword}
+                      onChange={(event) =>
+                        setConfirmPassword(event.target.value)
+                      } />
+                  </div>
+                </div>
+
+                <div className="d-flex justify-content-center align-items-center ">
+                  <button className="btn btn-primary w-100">
+                    Register
+                  </button>
+                </div>
+                <div className="text-center mt-3">
+                  <span>Already have an account? </span>
+                  <Link to="/login">Login</Link>
+                </div>
+              </form>
             </div>
           </div>
-
-          <div className="d-flex justify-content-center align-items-center ">
-            <button className="btn btn-primary">
-              Register
-            </button>
-          </div>
-
-          <div>
-            <span>Already have an account?</span>
-            <Link className="btn text-danger" to="/Login">Login</Link>
-          </div>
-
-        </form>
+        </div>
       </div>
     </>
   )

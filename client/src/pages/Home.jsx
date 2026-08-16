@@ -33,24 +33,36 @@ function Home() {
   return (
     <>
       <Hero search={search} setSearch={setSearch} />
-
+      <div className="container">
+        <div className="row">
+          <div className="col-md-6 mb-3">
+            <CategoryFilter
+              category={category}
+              setCategory={setCategory}
+            />
+          </div>
+          <div className="col-md-6 mb-3">
+            <SortBy
+              sortBy={sortBy}
+              setSortBy={setSortBy}
+            />
+          </div>
+        </div>
+      </div>
       <FeaturedJobs
         search={search}
         category={category}
         sortBy={sortBy}
       />
-      <CategoryFilter
-        category={category}
-        setCategory={setCategory}
-      />
-      <SortBy
-        sortBy={sortBy}
-        setSortBy={setSortBy}
-      />
 
-      <button onClick={handleLogout}>
-        Logout
-      </button>
+      <div className="container text-end mt-4 mb-4">
+        <button
+          className="btn btn-outline-danger mt-3"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </div>
     </>
   );
 }

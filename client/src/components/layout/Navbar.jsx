@@ -41,7 +41,11 @@ function Navbar() {
                 About
               </NavLink>
             </li>
-
+           <li className="nav-item">
+              <NavLink className="nav-link" to="/saved-jobs">
+                SavedJobs
+              </NavLink>
+            </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/contact">
                 Contact

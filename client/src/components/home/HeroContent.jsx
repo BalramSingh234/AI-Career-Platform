@@ -1,10 +1,10 @@
-function HeroContent( {title, subtitle}) {
+function HeroContent({ title, subtitle }) {
   return (
     <>
       <>
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-    </>
+        <h1 className="hero-title">{title}</h1>
+        <p className="hero-subtitle">{subtitle}</p>
+      </>
     </>
   );
 }

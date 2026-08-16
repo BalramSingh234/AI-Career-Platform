@@ -1,7 +1,25 @@
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import '../../styles/JobCard.css';
 function JobCard({ job }) {
     const navigate = useNavigate();
+    const [savedJobs, setSavedJobs] = useState(() => {
+        const savedJobsFromStorage = localStorage.getItem("savedJobs");
+        const parsedSavedJobs = savedJobsFromStorage ? JSON.parse(savedJobsFromStorage) : [];
+        return parsedSavedJobs;
+    });
+   
+    useEffect(() => {
+        localStorage.setItem("savedJobs", JSON.stringify(savedJobs));
+    }, [savedJobs]);
+    const toggleSaveJob = (jobId) => {
+        if (savedJobs.includes(jobId)) {
+
+            setSavedJobs(savedJobs.filter(id => id !== jobId));
+        } else {
+            setSavedJobs([...savedJobs, jobId]);
+        }
+    };
 
 
     const min = job.salary.min / 100000;
@@ -28,7 +46,7 @@ function JobCard({ job }) {
 
                     <div className="mb-2">
                         <p className="fw-semibold text-success mb-2">
-                           <i className="bi bi-cash-stack text-success me-2"></i>
+                            <i className="bi bi-cash-stack text-success me-2"></i>
                             ₹{min} - ₹{max} LPA
                         </p>
                     </div>
@@ -39,8 +57,9 @@ function JobCard({ job }) {
                     </div>
 
                     <div className="d-flex justify-content-between align-items-center mt-4">
-                        <button className="btn btn-light rounded-circle">
-                            ❤️
+                        <button className="btn btn-outline-secondary rounded-pill"
+                         onClick={() => toggleSaveJob(job.id)}>
+                            {savedJobs.includes(job.id) ? "❤️ Saved" : "🤍 Save"}
                         </button>
 
                         <button

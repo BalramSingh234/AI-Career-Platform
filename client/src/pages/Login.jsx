@@ -6,7 +6,7 @@ function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -32,63 +32,72 @@ const navigate = useNavigate();
       return;
     }
 
-     const loggedInUser = {
-    name: user.name,
-    email: user.email,
-  };
+    const loggedInUser = {
+      name: user.name,
+      email: user.email,
+    };
 
-  localStorage.setItem(
-    "loggedInUser",
-    JSON.stringify(loggedInUser)
-  );
+    localStorage.setItem(
+      "loggedInUser",
+      JSON.stringify(loggedInUser)
+    );
 
     toast.success("Login Successful");
     navigate("/");
-    
+
   }
   return (
     <>
-      <div className="container">
-        <h1>Login Page</h1>
-        <form autoComplete="off" onSubmit={handleSubmit}>
-          <div className="d-flex justify-content-center align-items-center ">
-            <label htmlFor="email">Email:</label>
-            <input type="email" 
-            id="email" 
-            className="ms-3 rounded" 
-            autoComplete="off"
-           value={email} 
-           onChange={(event) =>
-                setEmail(event.target.value)
-              } />
-          </div>
-          <div className="d-flex justify-content-center align-items-center my-3">
-            <label htmlFor="password">Password:</label>
-            <input type="password" 
-            id="password"
-             className="ms-3 rounded" 
-             autoComplete="new-password"
-             value={password} onChange={(event) =>
-              setPassword(event.target.value)
-            } />
-          </div>
+      <div className="container py-5">
+        <h1 className="text-center fw-bold mb-4">Login</h1>
+        <div className="row justify-content-center">
+          <div className="col-md-6 col-lg-5">
+            <div className="card shadow-sm border-0 rounded-4 p-4">
+              <form autoComplete="off" onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label htmlFor="email" className="form-label fw-semibold">
+                    Email
+                  </label>
+                  <input type="email"
+                    id="email"
+                    className="form-control"
+                    autoComplete="off"
+                    value={email}
+                    onChange={(event) =>
+                      setEmail(event.target.value)
+                    } />
+                </div>
+                <div className="mb-3">
+                  <label htmlFor="password" className="form-label fw-semibold">
+                    Password
+                  </label>
+                  <input type="password"
+                    id="password"
+                    className="form-control"
+                    autoComplete="new-password"
+                    value={password} onChange={(event) =>
+                      setPassword(event.target.value)
+                    } />
+                </div>
 
-          <div className="d-flex justify-content-center align-items-center ">
-            <button className="btn btn-primary">
-              Login
-            </button>
-          </div>
+                <div className="d-flex justify-content-center align-items-center ">
+                  <button className="btn btn-primary w-100">
+                    Login
+                  </button>
+                </div>
 
-          <div>
-            <span>Don't have an account?</span>
-            <Link className="btn text-danger" to="/register">Register</Link>
+                <div className="text-center mt-3">
+                  <span>Don't have an account? </span>
+                  <Link to="/register">Register</Link>
+                </div>
+              </form>
+            </div>
           </div>
-        </form>
+        </div>
       </div>
-
     </>
   )
-
 }
+
 
 export default Login;
